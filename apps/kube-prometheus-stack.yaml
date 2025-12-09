@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-prometheus-stack
+  namespace: argocd  # This needs to be where argo is isnalled !!!
+spec:
+  project: default  # This is the argo project (leave at default)
+  sources:
+    - chart: kube-prometheus-stack
+      repoURL: https://prometheus-community.github.io/helm-charts
+      targetRevision: 70.4.1
+      helm:
+        valueFiles:
+          - $value/manifests/kube-prometheus-stack/values.yaml  # Reference values.yaml from the Git repo  
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value   # Path where values.yaml is stored
+
+    # Second source: Deploy External secret
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/kube-prometheus-stack/mvp-demo-grafana/
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring  # Namespace where Prometheus Stack will be deployed
+  syncPolicy:
+    automated:
+      prune: true  # Removes resources that are no longer in Git
+      selfHeal: true  # Fixes any manual changes in Kubernetes
+    syncOptions:
+      - CreateNamespace=true  # Automatically create the namespace if it doesn’t exist
+
+      - ServerSideApply=true

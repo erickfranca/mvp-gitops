@@ -1,0 +1,36 @@
+nameOverride: ingress-nginx-private-h2m
+fullnameOverride: ingress-nginx-private-h2m
+controller:
+  extraArgs:
+    default-ssl-certificate: "cert-manager/wildcard-cert-demo-ai-melitabusiness-com"
+  electionID: nginx-ingress-controller-leader-private-h2m
+  allowSnippetAnnotations: true
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      scrapeInterval: 5s
+      additionalLabels:
+        release: kube-prometheus-stack
+  podAnnotations:
+    prometheus.io/scrape: true
+    prometheus.io/port: 10254
+  ingressClass: private-h2m
+  ingressClassByName: true
+  ingressClassResource:
+    enabled: true
+    name: private-h2m
+    default: true
+    controllerValue: "demo.ai.melitabusiness.com/private-h2m"
+  nodeSelector:
+    kubernetes.io/os: linux
+  service:
+    internal:
+      enabled: true
+    annotations:
+      networking.gke.io/load-balancer-type: "Internal"
+      networking.gke.io/internal-load-balancer-allow-global-access: "true"
+  admissionWebhooks:
+    patch:
+      nodeSelector:
+        kubernetes.io/os: linux

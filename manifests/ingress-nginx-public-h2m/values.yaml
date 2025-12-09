@@ -1,0 +1,46 @@
+nameOverride: ingress-nginx-public-h2m
+fullnameOverride: ingress-nginx-public-h2m
+controller:
+  extraArgs:
+    default-ssl-certificate: "cert-manager/wildcard-cert-demo-ai-melitabusiness-com"
+  electionID: nginx-ingress-controller-leader-public-h2m
+  allowSnippetAnnotations: true
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      scrapeInterval: 5s
+      additionalLabels:
+        release: kube-prometheus-stack
+  podAnnotations:
+    prometheus.io/scrape: true
+    prometheus.io/port: 10254
+  ingressClass: public-h2m
+  ingressClassByName: true
+  ingressClassResource:
+    enabled: true
+    name: public-h2m
+    default: false
+    controllerValue: "demo.ai.melitabusiness.com/public-h2m"
+  nodeSelector:
+    kubernetes.io/os: linux
+  service:
+    external:
+      enabled: true
+    annotations:
+      networking.gke.io/load-balancer-type: "External"
+    loadBalancerSourceRanges:
+      - "10.254.0.0/16"
+      - "10.247.0.0/16"
+      - "212.56.129.46/32"
+      - "212.56.157.74/32"
+      - "10.253.96.0/23"
+      - "212.56.128.4/32"
+      - "23.249.61.231/32"  # Fortinet Public Gateway Bangalore (India)
+      - "159.48.162.80/32"  # Fortinet Public Gateway Frankfurt (Germany)
+      - "69.48.239.198/32"  # Fortinet Public Gateway Johannesburg (South Africa)
+      - "104.204.191.205/32"  # Fortinet Public Gateway Paris (France)
+  admissionWebhooks:
+    patch:
+      nodeSelector:
+        kubernetes.io/os: linux

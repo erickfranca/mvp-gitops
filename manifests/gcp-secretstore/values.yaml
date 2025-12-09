@@ -1,0 +1,7 @@
+secretStore:
+  - name: gcp-ai-as-a-service
+    gcp:
+      secretName: gcpsm-secret
+      secretKey: secret-access-credentials
+      secretNamespace: external-secrets
+      projectID: ai-as-a-service-475008

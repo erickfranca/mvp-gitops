@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: external-dns
+  namespace: argocd  # This is where ArgoCD is installed
+spec:
+  project: default  # This is the argo project (leave at default)
+  sources:
+    - chart: external-dns
+      repoURL: https://kubernetes-sigs.github.io/external-dns
+      targetRevision: 1.16.0
+      helm:
+        valueFiles:
+          - $value/manifests/external-dns/values.yaml  # Reference values.yaml from the Git repo  
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value   # Path where values.yaml is stored
+
+    # Second source: Deploy External secret
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/external-dns/mvp-demo-ai-dns-bot/
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: external-dns  # Namespace where external-dns Stack will be deployed
+  syncPolicy:
+    automated:
+      prune: true  # Removes resources that are no longer in Git
+      selfHeal: true  # Fixes any manual changes in Kubernetes
+    syncOptions:
+
+      - CreateNamespace=true  # Automatically create the namespace if it doesn’t exist

@@ -1,0 +1,88 @@
+# https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/values.yaml
+
+# Prometheus
+prometheus:
+  ingress:
+    enabled: true
+    ingressClassName: private-h2m
+    hosts:
+      - prometheus.demo.ai.melitabusiness.com
+    paths:
+    - /
+    pathType: ImplementationSpecific
+    tls:
+      - secretName: wildcard-cert-demo-ai-melitabusiness-com
+        hosts:
+          - prometheus.demo.ai.melitabusiness.com
+
+  prometheusSpec:
+    retention: 7d
+    retentionSize: 25GB
+    storageSpec:
+     volumeClaimTemplate:
+      spec:
+        storageClassName: standard-rwo
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 30Gi
+    serviceMonitorSelectorNilUsesHelmValues: true
+
+# Alert manager
+alertmanager:
+  ingress:
+    enabled: true
+    ingressClassName: private-h2m
+    hosts:
+    - alertmanager.demo.ai.melitabusiness.com
+    paths:
+    - /
+    pathType: ImplementationSpecific
+    tls:
+    - secretName: wildcard-cert-demo-ai-melitabusiness-com
+      hosts:
+      - alertmanager.demo.ai.melitabusiness.com
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: standard-rwo
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 5Gi
+
+# Grafana
+# https://github.com/grafana/helm-charts/blob/main/charts/grafana/values.yaml
+grafana:
+  enabled: true
+  adminUser: admin
+  adminPassword: fakePassword
+
+  admin:
+    ## Name of the secret. Can be templated.
+    existingSecret: mvp-demo-kube-prometheus-stack-grafana
+    userKey: admin-user
+    passwordKey: admin-password
+
+  ingress:
+    enabled: true
+    ingressClassName: private-h2m
+    hosts:
+      - grafana.demo.ai.melitabusiness.com
+    path: /
+    tls:
+    - secretName: wildcard-cert-demo-ai-melitabusiness-com
+      hosts:
+      - grafana.demo.ai.melitabusiness.com
+
+  persistence:
+    enabled: true
+    type: sts
+    storageClassName: standard-rwo
+    accessModes:
+      - ReadWriteOnce
+    size: 5Gi
+    finalizers:
+
+      - kubernetes.io/pvc-protection

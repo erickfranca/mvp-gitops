@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ip-masq-agent
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/ip-masq-agent
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

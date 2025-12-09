@@ -1,0 +1,37 @@
+jx:
+  imagePullSecrets:
+    - mvp-demo-ai-artifact-registry-malta-dev
+
+jxRequirements:
+  ingress:
+    domain: demo.ai.melitabusiness.com
+    kind: ingress
+    className: "private-h2m"
+    namespaceSubDomain: "."
+    tls:
+      enabled: true
+      secretName: "wildcard-cert-demo-ai-melitabusiness-com"
+
+externalSecrets:
+  apiVersion: "external-secrets.io/v1alpha1"
+  secretStoreRefName: gcp-ai-as-a-service
+
+keda:
+  enabled: false
+
+env:
+  CONFIG_SERVER_URL: http://config-server.config-server.svc.cluster.local
+  RABBIT_SERVER: rabbitmq-headless.rabbitmq.svc.cluster.local
+  RABBIT_PORT: 5672
+  RABBIT_STOMP_SERVER: rabbitmq-headless.rabbitmq.svc.cluster.local
+  RABBIT_STOMP_PORT: 61613
+  REDIS_HOST: 10.247.194.4
+  REDIS_PORT: 6379
+  WS_MVP_CHAT_AGENT_PLATFORM_API_URL: https://mvp-chatvendor-api.demo.ai.melitabusiness.com
+  WS_MVP_CUSTOMER_FACTS_API_URL: https://mvp-customer-facts-service-api.demo.ai.melitabusiness.com
+  WS_MVP_GENERIC_INFO_API_URL: https://mvp-generic-info-service-api.demo.ai.melitabusiness.com
+  WS_MVP_OPENAI_API_URL: https://mvp-openai-service-api.demo.ai.melitabusiness.com
+  WS_MVP_AI_CHATBOT_BILLY_URL: https://mvp-chatbot-service-api-billy.demo.ai.melitabusiness.com
+  SENTRY_CLUSTER: mvp-demo-cluster
+  SENTRY_ENVIRONMENT: test
+  SENTRY_RELAY: sentry-relay.lab.melita.com

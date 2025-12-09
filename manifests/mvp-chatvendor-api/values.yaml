@@ -1,0 +1,3 @@
+# jxRequirements:
+#   ingress:
+#     className: "public-m2m"

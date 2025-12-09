@@ -1,0 +1,7 @@
+jxRequirements:
+  ingress:
+    annotations:
+      kubernetes.io/ingress.class: public-h2m
+
+backendUrl: "https:\\/\\/mvp-generic-info-service-api.demo.ai.melitabusiness.com"
+nginxImage: "nginx:latest"

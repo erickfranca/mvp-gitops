@@ -1,0 +1,27 @@
+# values we use from the `jx-requirements.yml` file if we are using helmfile and helm 3
+jxRequirements:
+  ingress:
+    className: private-h2m
+
+database:
+  proxy:
+    enabled: true
+    secret: mvp-openai-service-api-cloudsql-instance-credentials
+    databaseInstance: ai-as-a-service-475008:europe-west3:ai-as-a-service-mysql-db=tcp:3306
+  config:
+    name: mvp-openai-service-api-config
+    type: external
+    keys:
+      url: database.url
+      username: database.username
+      password: database.password
+  schemaName: mvp_openai
+springBoot:
+  springCloudSecret: spring-cloud-config
+  label: AI-558
+  profiles: default,gcp
+
+externalSecrets:
+  apiVersion: "external-secrets.io/v1alpha1"
+  secretStoreRefName: "gcp-ai-as-a-service"
+

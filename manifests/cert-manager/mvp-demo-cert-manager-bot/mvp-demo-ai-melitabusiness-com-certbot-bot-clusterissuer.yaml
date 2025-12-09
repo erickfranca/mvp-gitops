@@ -1,0 +1,20 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    email: devops@melitaltd.com
+    preferredChain: ISRG Root X1
+    privateKeySecretRef:
+      name: letsencrypt-prod
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+    - dns01:
+        cloudDNS:
+          # The ID of the GCP project
+          project: ai-as-a-service-475008
+          # This is the secret used to access the service account
+          serviceAccountSecretRef:
+            name: mvp-demo-ai-melitabusiness-com-certbot-bot
+            key: credentials.json

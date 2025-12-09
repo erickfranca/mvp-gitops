@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ip-masq-agent
+data:
+  config: |
+    nonMasqueradeCIDRs:
+      - 10.247.192.0/24 # Primary range
+      - 10.247.193.0/24 # MySQL range
+      - 10.247.194.0/24 # Redis range
+      - 10.247.200.0/21 # Pods range
+      - 10.247.208.0/21 # Service range
+    masqLinkLocal: false

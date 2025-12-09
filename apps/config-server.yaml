@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: config-server
+  namespace: argocd  # This is where ArgoCD is installed
+spec:
+  project: default  # This is the argo project (leave at default)
+  sources:
+    - chart: config-server
+      repoURL: https://bucketrepo-jx.dev.melita.com/bucketrepo/charts
+      targetRevision: 2.2.0
+      helm:
+        valueFiles:
+          - $value/manifests/global-values.yaml
+          - $value/manifests/config-server/values.yaml  # Reference values.yaml from the Git repo  
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/malta-dev-artifact-registry
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value   # Path where values.yaml is stored
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: config-server  # Namespace where Prometheus Stack will be deployed
+  syncPolicy:
+    automated:
+      prune: true  # Removes resources that are no longer in Git
+      selfHeal: true  # Fixes any manual changes in Kubernetes
+    syncOptions:
+      - CreateNamespace=true  # Automatically create the namespace if it doesn’t exist

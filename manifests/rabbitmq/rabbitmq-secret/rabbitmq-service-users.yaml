@@ -1,0 +1,14 @@
+apiVersion: external-secrets.io/v1alpha1
+kind: ExternalSecret
+metadata:
+  name: mvp-demo-rabbitmq-service-users
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: gcp-ai-as-a-service        
+  target:                                                             
+    name: mvp-demo-rabbitmq-service-users
+  data:
+  - secretKey: load_definition.json
+    remoteRef:            
+      key: mvp-demo-rabbitmq-service-users

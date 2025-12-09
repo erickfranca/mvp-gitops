@@ -1,0 +1,10 @@
+# jxRequirements:
+#   ingress:
+#     annotations:
+#       kubernetes.io/ingress.class: null
+
+backendUrl: "https:\\/\\/mvp-chatservice-api.demo.ai.melitabusiness.com"
+
+
+company: 1nce
+configDataHash: "b312ba1b0f0a40bc2c8b176a51102f8f90579535"

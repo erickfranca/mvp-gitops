@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: chat-generic-info-frontend
+  namespace: argocd  # This is where ArgoCD is installed
+spec:
+  project: default  # This is the argo project (leave at default)
+  sources:
+    - chart: chat-generic-info-frontend
+      repoURL: https://bucketrepo-jx.dev.melita.com/bucketrepo/charts
+      targetRevision: 0.2.5
+      helm:
+        valueFiles:
+          - $value/manifests/global-values.yaml
+          - $value/manifests/chat-generic-info-frontend/values.yaml
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/malta-dev-artifact-registry
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: chat-generic-info-frontend
+  syncPolicy:
+    automated:
+      prune: true  # Removes resources that are no longer in Git
+      selfHeal: true  # Fixes any manual changes in Kubernetes
+    syncOptions:
+      - CreateNamespace=true  # Automatically create the namespace if it doesn’t exist

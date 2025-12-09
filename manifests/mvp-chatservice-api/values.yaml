@@ -1,0 +1,38 @@
+replicaCount: 1
+
+jxRequirements:
+  ingress:
+    annotations:
+      nginx.ingress.kubernetes.io/cors-allow-credentials: 'true'
+      nginx.ingress.kubernetes.io/cors-allow-headers: >-
+        DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,sentry-trace,baggage
+      nginx.ingress.kubernetes.io/cors-allow-methods: GET, POST, PUT
+      nginx.ingress.kubernetes.io/cors-allow-origin: "https://melita-chat-widget.demo.ai.melitabusiness.com"
+      nginx.ingress.kubernetes.io/cors-expose-headers: Content-Length,Content-Range
+      nginx.ingress.kubernetes.io/cors-max-age: '3600'
+      nginx.ingress.kubernetes.io/enable-cors: 'true'
+
+
+config:
+  external: true
+  secretName: mvp-chatservice-api-config
+  secretKeys:
+    - env: "ENCRYPT_KEY"
+      key: "encrypt.key"
+    - env: "DB_URL"
+      key: "database.url"
+    - env: "DB_USERNAME"
+      key: "database.username"
+    - env: "DB_PASSWORD"
+      key: "database.password"
+    - env: "RABBIT_USERNAME"
+      key: "rabbit.username"
+    - env: "RABBIT_PASSWORD"
+      key: "rabbit.password"
+    - env: "REDIS_PASSWORD"
+      key: "redis.password"
+  database:
+    schemaName: mvp_chatservice
+    proxy:
+      enabled: true
+      databaseInstance: ai-as-a-service-475008:europe-west3:ai-as-a-service-mysql-db=tcp:3306

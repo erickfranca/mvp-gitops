@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mvp-generic-info-service-api
+  namespace: argocd  # This is where ArgoCD is installed
+spec:
+  project: default  # This is the argo project (leave at default)
+  sources:
+    - chart: mvp-generic-info-service-api
+      repoURL: https://bucketrepo-jx.dev.melita.com/bucketrepo/charts
+      targetRevision: 0.5.1
+      helm:
+        valueFiles:
+          - $value/manifests/global-values.yaml
+          - $value/manifests/mvp-generic-info-service-api/values.yaml
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/malta-dev-artifact-registry
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mvp-generic-info-service-api
+  syncPolicy:
+    automated:
+      prune: true  # Removes resources that are no longer in Git
+      selfHeal: true  # Fixes any manual changes in Kubernetes
+    syncOptions:
+      - CreateNamespace=true  # Automatically create the namespace if it doesn’t exist

@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mvp-chatservice-api
+  namespace: argocd  # This is where ArgoCD is installed
+spec:
+  project: default  # This is the argo project (leave at default)
+  sources:
+    - chart: mvp-chatservice-api
+      repoURL: https://bucketrepo-jx.dev.melita.com/bucketrepo/charts
+      targetRevision: 0.0.0-PR-5-12-SNAPSHOT
+      helm:
+        valueFiles:
+          - $value/manifests/global-values.yaml
+          - $value/manifests/mvp-chatservice-api/values.yaml
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/malta-dev-artifact-registry
+
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mvp-chatservice-api 
+  syncPolicy:
+    automated:
+      prune: true  # Removes resources that are no longer in Git
+      selfHeal: true  # Fixes any manual changes in Kubernetes
+    syncOptions:
+      - CreateNamespace=true  # Automatically create the namespace if it doesn’t exist

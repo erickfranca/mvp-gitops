@@ -1,0 +1,31 @@
+env:
+  GENERIC_INFO_CORS_ORIGIN: https://*.demo.ai.melitabusiness.com
+
+jxRequirements:
+  ingress:
+    # shared ingress annotations on all services
+    annotations:
+      nginx.ingress.kubernetes.io/cors-allow-credentials: 'true'
+      nginx.ingress.kubernetes.io/cors-allow-headers: >-
+        DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization
+      nginx.ingress.kubernetes.io/cors-allow-methods: GET, POST, PUT
+      nginx.ingress.kubernetes.io/cors-allow-origin: "https://chat-generic-info-frontend.demo.ai.melitabusiness.com"
+      nginx.ingress.kubernetes.io/cors-expose-headers: Content-Length,Content-Range
+      nginx.ingress.kubernetes.io/cors-max-age: '3600'
+      nginx.ingress.kubernetes.io/enable-cors: 'true'
+    className: "private-h2m"
+
+database:
+  enabled: true
+  proxy:
+    enabled: true
+    secret: mvp-generic-info-service-api-cloudsql-instance-credentials
+    databaseInstance: ai-as-a-service-475008:europe-west3:ai-as-a-service-mysql-db=tcp:3306
+  config:
+    name: mvp-generic-info-service-api-config
+    type: external
+    keys:
+      url: database.url
+      username: database.username
+      password: database.password
+  schemaName: mvp_generic_info

@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rabbitmq
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - chart: rabbitmq
+      repoURL: https://charts.bitnami.com/bitnami
+      targetRevision: 14.7.0
+      helm:
+        valueFiles:
+          - $value/manifests/rabbitmq/values.yaml  # Reference values.yaml from the Git repo  
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      ref: value
+    # Second source: Deploy External secret
+    - repoURL: https://github.com/MelitaMalta/GitOps-mvp-demo.git
+      targetRevision: master
+      path: manifests/rabbitmq/rabbitmq-secret/
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rabbitmq
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

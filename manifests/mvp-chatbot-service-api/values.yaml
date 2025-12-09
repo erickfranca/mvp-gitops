@@ -1,0 +1,3 @@
+database:
+  proxy:
+    databaseInstance: ai-as-a-service-475008:europe-west3:ai-as-a-service-mysql-db=tcp:3306
